@@ -2,6 +2,7 @@ ARG BASE
 ARG KBC_IMG
 
 FROM ${KBC_IMG} as kbc
+FROM quay.io/rkaufman/ignition:trustee as ignition
 FROM ${BASE}
 
 ARG ID=overridden
@@ -12,6 +13,7 @@ ARG NAME=overridden
 
 COPY ./usr /usr
 COPY --from=kbc /usr/local/bin/trustee-attester /usr/bin/trustee-attester
+COPY --from=ignition /usr/bin/ignition /usr/lib/dracut/modules.d/30ignition/ignition
 
 RUN set -xeuo pipefail && \
     dnf install -y clevis-pin-trustee && \
